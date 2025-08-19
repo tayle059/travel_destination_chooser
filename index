@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wandering Sloths - Budget-Friendly Destination Finder</title>
+    <meta name="description" content="Discover your perfect budget-friendly travel destination with our interactive tool. Find affordable places to live and travel around the world.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦥</text></svg>">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Wandering Sloths - Budget-Friendly Destination Finder">
+    <meta property="og:description" content="Discover your perfect budget-friendly travel destination with our interactive tool.">
+    <meta property="og:url" content="https://wandering-sloths.netlify.app">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 400;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .finder-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .finder-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102,126,234,0.05) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, -20px) rotate(90deg); }
+            50% { transform: translate(20px, -10px) rotate(180deg); }
+            75% { transform: translate(-10px, 20px) rotate(270deg); }
+        }
+
+        .controls {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 2rem;
+        }
+
+        .budget-control {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .budget-label {
+            font-size: 1.4rem;
+            color: #5a67d8;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .budget-display {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .budget-slider {
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #68d391 0%, #f6ad55 50%, #fc8181 100%);
+            outline: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .budget-slider:hover {
+            opacity: 1;
+        }
+
+        .budget-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid #5a67d8;
+            transition: transform 0.2s;
+        }
+
+        .budget-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .budget-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid #5a67d8;
+            transition: transform 0.2s;
+            border: none;
+        }
+
+        .find-destination-btn {
+            display: block;
+            margin: 2rem auto;
+            padding: 1rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102,126,234,0.3);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .find-destination-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .find-destination-btn:hover::before {
+            left: 100%;
+        }
+
+        .find-destination-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102,126,234,0.4);
+        }
+
+        .find-destination-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(102,126,234,0.1);
+        }
+
+        .destination-card.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .destination-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .destination-name {
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .destination-country {
+            font-size: 1.2rem;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cost-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .cost-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .cost-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cost-label {
+            font-size: 1rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .cost-amount {
+            font-size: 1.5rem;
+            color: #2d3748;
+            font-weight: bold;
+        }
+
+        .total-cost {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .budget-indicator {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .within-budget {
+            background: rgba(104,211,145,0.2);
+            color: #2f855a;
+        }
+
+        .over-budget {
+            background: rgba(252,129,129,0.2);
+            color: #c53030;
+        }
+
+        .decorative-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            opacity: 0.1;
+            animation: sway 15s ease-in-out infinite;
+            font-size: 2rem;
+        }
+
+        .leaf:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .leaf:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .leaf:nth-child(3) {
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 6s;
+        }
+
+        .leaf:nth-child(4) {
+            top: 60%;
+            right: 5%;
+            animation-delay: 9s;
+        }
+
+        .leaf:nth-child(5) {
+            bottom: 30%;
+            right: 15%;
+            animation-delay: 12s;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.1); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-5deg) scale(0.9); }
+        }
+
+        .footer {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .finder-container {
+                padding: 2rem;
+                border-radius: 20px;
+            }
+
+            .cost-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .budget-display {
+                font-size: 2rem;
+            }
+
+            .destination-name {
+                font-size: 1.8rem;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .finder-container {
+                padding: 1.5rem;
+            }
+
+            .find-destination-btn {
+                padding: 0.8rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .leaf {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-elements">
+        <div class="leaf">🌿</div>
+        <div class="leaf">🍃</div>
+        <div class="leaf">🌱</div>
+        <div class="leaf">🌾</div>
+        <div class="leaf">🌳</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🦥 Wandering Sloths</h1>
+            <p>Discover Your Perfect Budget-Friendly Destination</p>
+            <p class="subtitle">Find amazing places to live and travel around the world that fit your budget. From European gems to Southeast Asian paradises!</p>
+        </div>
+
+        <div class="finder-container">
+            <div class="controls">
+                <div class="budget-control">
+                    <div class="budget-label">Set Your Monthly Budget</div>
+                    <div class="budget-display" id="budgetDisplay">$1,500</div>
+                    <div class="slider-container">
+                        <input type="range" min="400" max="4000" value="1500" class="budget-slider" id="budgetSlider">
+                    </div>
+                </div>
+                
+                <button class="find-destination-btn" id="findDestinationBtn">
+                    🎯 Find My Destination
+                </button>
+            </div>
+
+            <div class="destination-card" id="destinationCard">
+                <div class="destination-header">
+                    <div class="destination-name" id="destinationName">Prague</div>
+                    <div class="destination-country" id="destinationCountry">Czech Republic</div>
+                </div>
+
+                <div class="cost-grid">
+                    <div class="cost-item">
+                        <div class="cost-icon">🏠</div>
+                        <div class="cost-label">Average Rent</div>
+                        <div class="cost-amount" id="rentCost">$600</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-icon">⚡</div>
+                        <div class="cost-label">Utilities</div>
+                        <div class="cost-amount" id="utilitiesCost">$120</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-icon">🍽️</div>
+                        <div class="cost-label">Food & Dining</div>
+                        <div class="cost-amount" id="foodCost">$350</div>
+                    </div>
+                </div>
+
+                <div class="total-cost">
+                    <div class="total-label">Total Monthly Cost</div>
+                    <div class="total-amount" id="totalCost">$1,070</div>
+                    <div class="budget-indicator within-budget" id="budgetIndicator">
+                        ✅ Within your budget! You'll save $430/month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <h3>🌍 Start Your Adventure</h3>
+                <p>Every destination is a new story waiting to be written. From bustling cities to peaceful towns, find your perfect budget-friendly home base for your next adventure.</p>
+                <p><strong>Ready to explore?</strong> Use our tool above to discover affordable destinations that match your budget and dreams!</p>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link">📧 Contact Us</a>
+                    <a href="#" class="social-link">📱 Follow Our Journey</a>
+                    <a href="#" class="social-link">💡 Travel Tips</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const destinations = [
+            { name: "Prague", country: "Czech Republic", rent: 600, utilities: 120, food: 350 },
+            { name: "Lisbon", country: "Portugal", rent: 800, utilities: 100, food: 400 },
+            { name: "Budapest", country: "Hungary", rent: 500, utilities: 110, food: 320 },
+            { name: "Krakow", country: "Poland", rent: 450, utilities: 90, food: 280 },
+            { name: "Mexico City", country: "Mexico", rent: 550, utilities: 80, food: 300 },
+            { name: "Bangkok", country: "Thailand", rent: 400, utilities: 60, food: 250 },
+            { name: "Ho Chi Minh City", country: "Vietnam", rent: 350, utilities: 50, food: 200 },
+            { name: "Sofia", country: "Bulgaria", rent: 400, utilities: 80, food: 250 },
+            { name: "Chiang Mai", country: "Thailand", rent: 300, utilities: 50, food: 180 },
+            { name: "Buenos Aires", country: "Argentina", rent: 500, utilities: 70, food: 280 },
+            { name: "Bucharest", country: "Romania", rent: 450, utilities: 90, food: 300 },
+            { name: "Medellín", country: "Colombia", rent: 400, utilities: 60, food: 250 },
+            { name: "Kiev", country: "Ukraine", rent: 350, utilities: 70, food: 200 },
+            { name: "Guatemala City", country: "Guatemala", rent: 350, utilities: 50, food: 200 },
+            { name: "Tallinn", country: "Estonia", rent: 600, utilities: 100, food: 350 },
+            { name: "Porto", country: "Portugal", rent: 600, utilities: 90, food: 320 },
+            { name: "Split", country: "Croatia", rent: 500, utilities: 100, food: 300 },
+            { name: "Ljubljana", country: "Slovenia", rent: 550, utilities: 110, food: 340 },
+            { name: "Vilnius", country: "Lithuania", rent: 450, utilities: 80, food: 270 },
+            { name: "Riga", country: "Latvia", rent: 480, utilities: 90, food: 280 },
+            { name: "Manila", country: "Philippines", rent: 380, utilities: 60, food: 220 },
+            { name: "Kuala Lumpur", country: "Malaysia", rent: 420, utilities: 70, food: 240 },
+            { name: "Hanoi", country: "Vietnam", rent: 320, utilities: 45, food: 180 },
+            { name: "Quito", country: "Ecuador", rent: 400, utilities: 55, food: 200 },
+            { name: "Lima", country: "Peru", rent: 450, utilities: 65, food: 230 },
+            { name: "Belgrade", country: "Serbia", rent: 400, utilities: 85, food: 250 },
+            { name: "Skopje", country: "North Macedonia", rent: 350, utilities: 70, food: 200 },
+            { name: "Tirana", country: "Albania", rent: 380, utilities: 75, food: 220 },
+            { name: "Brasov", country: "Romania", rent: 400, utilities: 80, food: 280 },
+            { name: "Lviv", country: "Ukraine", rent: 320, utilities: 65, food: 180 }
+        ];
+
+        const budgetSlider = document.getElementById('budgetSlider');
+        const budgetDisplay = document.getElementById('budgetDisplay');
+        const destinationCard = document.getElementById('destinationCard');
+        const findBtn = document.getElementById('findDestinationBtn');
+
+        // Update budget display when slider moves
+        budgetSlider.addEventListener('input', function() {
+            const value = parseInt(this.value);
+            budgetDisplay.textContent = `$${value.toLocaleString()}`;
+        });
+
+        // Find destination button click
+        findBtn.addEventListener('click', findDestination);
+
+        function findDestination() {
+            const budget = parseInt(budgetSlider.value);
+            
+            // Add loading effect
+            findBtn.innerHTML = '<span class="loading">🔍</span> Finding...';
+            findBtn.disabled = true;
+            
+            // Hide current card
+            destinationCard.classList.remove('show');
+            
+            setTimeout(() => {
+                // Filter destinations within budget or close to it
+                const suitableDestinations = destinations.filter(dest => {
+                    const total = dest.rent + dest.utilities + dest.food;
+                    return total <= budget * 1.3; // Allow 30% over budget
+                });
+                
+                // If no suitable destinations, use all destinations
+                const availableDestinations = suitableDestinations.length > 0 ? suitableDestinations : destinations;
+                
+                // Pick random destination
+                const randomDestination = availableDestinations[Math.floor(Math.random() * availableDestinations.length)];
+                
+                // Update card content
+                updateDestinationCard(randomDestination, budget);
+                
+                // Show card with animation
+                setTimeout(() => {
+                    destinationCard.classList.add('show');
+                    
+                    // Reset button
+                    findBtn.textContent = '🎯 Find Another Destination';
+                    findBtn.disabled = false;
+                }, 300);
+            }, 1200);
+        }
+
+        function updateDestinationCard(destination, budget) {
+            document.getElementById('destinationName').textContent = destination.name;
+            document.getElementById('destinationCountry').textContent = destination.country;
+            document.getElementById('rentCost').textContent = `$${destination.rent}`;
+            document.getElementById('utilitiesCost').textContent = `$${destination.utilities}`;
+            document.getElementById('foodCost').textContent = `$${destination.food}`;
+            
+            const total = destination.rent + destination.utilities + destination.food;
+            document.getElementById('totalCost').textContent = `$${total.toLocaleString()}`;
+            
+            const budgetIndicator = document.getElementById('budgetIndicator');
+            const difference = budget - total;
+            
+            if (difference >= 0) {
+                budgetIndicator.className = 'budget-indicator within-budget';
+                budgetIndicator.textContent = `✅ Within your budget! You'll save $${difference}/month`;
+            } else {
+                budgetIndicator.className = 'budget-indicator over-budget';
+                budgetIndicator.textContent = `⚠️ $${Math.abs(difference)} over budget, but incredible value!`;
+            }
+        }
+
+        // Initialize with first destination
+        window.addEventListener('load', () => {
+            updateDestinationCard(destinations[0], parseInt(budgetSlider.value));
+            setTimeout(() => {
+                destinationCard.classList.add('show');
+            }, 500);
+        });
+
+        // Add some interaction feedback
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling for any internal links
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
